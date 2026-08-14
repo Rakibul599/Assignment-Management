@@ -1,29 +1,7 @@
 # Assignment Management System
 
-A full-stack, enterprise-grade **Assignment Management System** featuring **Role-Based Access Control (RBAC)** for **Admin**, **Teacher**, and **Student** roles. Built with **ASP.NET Core (.NET 10/8)** Web API on the backend and **Next.js (App Router, TypeScript, Tailwind CSS)** on the frontend, with **PostgreSQL** for persistence.
 
----
-
-## 📑 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [Main Features](#-main-features)
-- [Technology Stack](#-technology-stack)
-- [Project Structure](#-project-structure)
-- [Demo Credentials](#-demo-credentials)
-- [🐳 Docker Setup (Recommended One-Click Run)](#-docker-setup-recommended-one-click-run)
-- [Environment Configuration](#-environment-configuration)
-- [Database Setup](#-database-setup)
-- [Running the Backend](#-running-the-backend)
-- [Running the Frontend](#-running-the-frontend)
-- [Running the Tests](#-running-the-tests)
-- [Assumptions & Business Rules](#-assumptions--business-rules)
-- [Known Limitations](#-known-limitations)
-- [Submission Checklist Confirmation](#-submission-checklist-confirmation)
-
----
-
-## 🌟 Project Overview
+## Project Overview
 
 The Assignment Management System streamlines academic workflows in schools, universities, and coaching centers. It provides dedicated dashboards and permissions for:
 
@@ -33,28 +11,28 @@ The Assignment Management System streamlines academic workflows in schools, univ
 
 ---
 
-## 🚀 Main Features
+## Main Features
 
-### 🛡️ 1. Role-Based Access Control (RBAC) & Security
+### 1. Role-Based Access Control 
 
 - **JWT Bearer Authentication** with secure token validation.
 - Backend API role-based policy enforcement (`[Authorize(Roles = "Admin,Teacher")]`, etc.).
 - Secure password hashing using **BCrypt.Net**.
 - CORS preflight and credentials handling.
 
-### 👥 2. Multi-Role Dashboards
+### 2. Multi-Role Dashboards
 
 - **Admin Portal**: Complete directory of Users, Classes, Sections, Subjects, Teacher Assignments, Student Enrollments, and Submissions audit.
 - **Teacher Portal**: Class-specific assignment creation, draft/publish toggles, deadline enforcement, and grading workspace.
 - **Student Portal**: Enrolled assignments list, submission status badges (`Pending`, `Submitted`, `Late`, `Graded`), submission history, and grade scores.
 
-### 📎 3. File & PDF Document Uploads
+### 3. File & PDF Document Uploads
 
 - Dedicated file handling controller (`POST /api/upload`) supporting **PDF, DOCX, ZIP, PNG, JPG, PPTX** files up to 30 MB.
 - Static file serving via ASP.NET Core static file middleware with direct download/view capability.
 - Drag-and-drop submission interface with support for both file uploads and external link attachments.
 
-### ⚖️ 4. Grading & Evaluation System
+### 4. Grading & Evaluation System
 
 - Teachers can review submitted answer texts and uploaded attachments.
 - Validate marks against maximum marks allowed (`dto.Marks <= assignment.MaxMarks`).
@@ -62,7 +40,7 @@ The Assignment Management System streamlines academic workflows in schools, univ
 
 ---
 
-## 💻 Technology Stack
+## Technology Stack
 
 | Layer                 | Technology                                                                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -79,69 +57,8 @@ The Assignment Management System streamlines academic workflows in schools, univ
 
 ---
 
-## 📂 Project Structure
 
-```
-AssignmentManagement/
-├── backend/
-│   ├── Controllers/             # API Endpoints (Auth, Users, Classes, Subjects, Assignments, Submissions, Upload)
-│   ├── Data/                    # AppDbContext, DbSeeder, schema.sql
-│   ├── DTOs/                    # Data Transfer Objects for requests and responses
-│   ├── Middleware/              # ExceptionHandlingMiddleware
-│   ├── Migrations/              # Entity Framework Core Migrations
-│   ├── Models/                  # Domain Entities (User, Class, Subject, Assignment, Submission, etc.)
-│   ├── Repositories/            # Data Access Layer interfaces and implementations
-│   ├── Services/                # Business logic layer interfaces and implementations
-│   ├── wwwroot/                 # Static uploads storage directory
-│   ├── Dockerfile               # Multi-stage .NET 10 Web API container build
-│   ├── .dockerignore            # Backend docker build exclusions
-│   ├── appsettings.json         # Backend configuration (Connection string, JWT keys)
-│   ├── appsettings.example.json # Example backend configuration template
-│   └── Program.cs               # Application startup, DI container, and middleware pipeline
-│
-├── frontend/
-│   ├── src/
-│   │   ├── app/                 # Next.js App Router pages
-│   │   │   ├── dashboard/       # Protected dashboard views (Admin, Teacher, Student)
-│   │   │   │   ├── assignments/ # Assignment list, create, and submission grading
-│   │   │   │   ├── classes/     # Class & section management
-│   │   │   │   ├── profile/     # User profile & account details
-│   │   │   │   ├── student-assignments/ # Student assignment view & submission
-│   │   │   │   ├── student-enrollments/ # Student enrollment management
-│   │   │   │   ├── subjects/    # Subject catalog management
-│   │   │   │   ├── submissions/ # Submissions audit & history
-│   │   │   │   ├── teacher-assignments/ # Teacher allocation
-│   │   │   │   └── users/       # User directory
-│   │   │   ├── login/           # Modern authentication page with 1-click demo autofill
-│   │   │   └── layout.tsx       # Root layout, metadata, and Toast/Auth providers
-│   │   ├── components/          # Reusable UI components (Modal, ConfirmDialog, StatusBadge, etc.)
-│   │   ├── lib/                 # ApiClient, AuthContext, ToastContext, formatting utils
-│   │   └── types/               # TypeScript interfaces and enums
-│   ├── Dockerfile               # Multi-stage Next.js standalone container build
-│   ├── .dockerignore            # Frontend docker build exclusions
-│   ├── .env.example             # Frontend environment variables template
-│   ├── package.json             # Frontend dependencies and scripts
-│   └── tsconfig.json            # TypeScript compiler configuration
-│
-├── database/
-│   ├── schema.sql               # Full PostgreSQL table DDL script
-│   └── seed_data.sql            # Sample seed data SQL script
-│
-├── tests/
-│   └── AssignmentManagement.Tests/ # xUnit Unit Tests (Business logic, deadline checks, grading)
-│       ├── AssignmentServiceTests.cs
-│       └── SubmissionServiceTests.cs
-│
-├── .dockerignore                # Root docker ignore file
-├── .env.example                 # Root environment variables template
-├── docker-compose.yml           # Multi-container orchestration (PostgreSQL + Backend + Frontend)
-├── AssignmentManagement.sln     # Root .NET Solution (Backend + Tests)
-└── README.md                    # Complete project documentation
-```
-
----
-
-## 🔑 Demo Credentials
+##  Demo Credentials
 
 The application automatically seeds 3 functional demo accounts upon backend startup. You can also click the quick-fill demo buttons on the login page:
 
@@ -149,14 +66,12 @@ The application automatically seeds 3 functional demo accounts upon backend star
 | ----------- | ---------------- | -------------------- | ------------- |
 | **Admin**   | System Admin     | `admin@gmail.com`    | `Admin@123`   |
 | **Teacher** | Prof. John Smith | `teacher@gmail.com`  | `Teacher@123` |
-| **Teacher** | Dr. Sarah Connor | `teacher2@gmail.com` | `Teacher@123` |
 | **Student** | Jane Student     | `student@gmail.com`  | `Student@123` |
-| **Student** | Alex Johnson     | `student2@gmail.com` | `Student@123` |
-| **Student** | Rahim Ahmed      | `student3@gmail.com` | `Student@123` |
+
 
 ---
 
-## 🐳 Docker Setup (Recommended One-Click Run)
+## Docker Setup
 
 The entire project (PostgreSQL, ASP.NET Core Backend, Next.js Frontend) can be launched simultaneously using Docker Compose with one single command.
 
@@ -181,9 +96,9 @@ This will automatically:
 
 ### 3. Access the Application
 
-- 🌐 **Frontend (Web Application)**: [http://localhost:3000](http://localhost:3000)
-- 📄 **Backend API (Swagger Docs)**: [http://localhost:5037/swagger](http://localhost:5037/swagger)
-- 🗄️ **PostgreSQL Port (Host)**: `localhost:5433` (container uses internal 5432)
+-  **Frontend (Web Application)**: [http://localhost:3000](http://localhost:3000)
+-  **Backend API (Swagger Docs)**: [http://localhost:5037/swagger](http://localhost:5037/swagger)
+- **PostgreSQL Port (Host)**: `localhost:5433` (container uses internal 5432)
 
 ### 4. Useful Docker Commands
 
@@ -203,7 +118,7 @@ docker compose down -v
 
 ---
 
-## ⚙️ Environment Configuration
+## Environment Configuration
 
 ### 1. Root `.env.example`
 
@@ -236,7 +151,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5037
 
 ---
 
-## 🗄️ Database Setup
+## Database Setup
 
 ### Option A: Automatic Setup & Migration (Recommended)
 
@@ -261,7 +176,7 @@ If you prefer manual table creation:
 
 ---
 
-## 🏃 Running the Backend
+## unning the Backend
 
 ### Prerequisites
 
@@ -291,7 +206,7 @@ If you prefer manual table creation:
 
 ---
 
-## 🖥️ Running the Frontend
+## Running the Frontend
 
 ### Prerequisites
 
@@ -321,7 +236,7 @@ If you prefer manual table creation:
 
 ---
 
-## 🧪 Running the Tests
+## Running the Tests
 
 The project includes an **xUnit** test suite with **Moq** covering critical business logic, deadline enforcement, role checks, and grading rules.
 
@@ -346,7 +261,7 @@ Passed!  - Failed: 0, Passed: 7, Skipped: 0, Total: 7
 
 ---
 
-## 📋 Assumptions & Business Rules
+## Assumptions & Business Rules
 
 1. **Role Access Rules**:
    - **Admin**: Has unrestricted access to create, read, update, and delete users, classes, subjects, teacher allocations, student enrollments, and all assignments.
@@ -363,7 +278,7 @@ Passed!  - Failed: 0, Passed: 7, Skipped: 0, Total: 7
 
 ---
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 - Single file attachment per submission (additional materials can be referenced via URL links).
 - In a production cloud deployment, static files should be served via AWS S3 / Azure Blob Storage rather than local disk storage.
@@ -371,15 +286,4 @@ Passed!  - Failed: 0, Passed: 7, Skipped: 0, Total: 7
 
 ---
 
-## ✅ Final Checklist Confirmation
 
-- [x] **Repository link accessible**: Complete source code structured cleanly.
-- [x] **Frontend and Backend included**: Next.js frontend and ASP.NET Core backend both fully functional.
-- [x] **Database setup**: Automated migration with sample seeding + standalone SQL scripts (`database/schema.sql`).
-- [x] **Demo accounts**: Working credentials for Admin, Teacher, and Student provided.
-- [x] **README documentation**: Setup, run instructions, and testing details clearly documented.
-- [x] **Role-Based Access Control**: Strict backend JWT authorization enforced on all controller actions.
-- [x] **Business rules implemented & tested**: Deadlines, grading limits, and ownership verified via xUnit unit tests.
-- [x] **No real secrets committed**: Generic demo secrets provided; `.env.example` templates included.
-
----
