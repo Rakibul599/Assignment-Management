@@ -30,30 +30,13 @@ The Assignment Management System streamlines academic workflows in schools, univ
 
 - Dedicated file handling controller (`POST /api/upload`) supporting **PDF, DOCX, ZIP, PNG, JPG, PPTX** files up to 30 MB.
 - Static file serving via ASP.NET Core static file middleware with direct download/view capability.
-- Drag-and-drop submission interface with support for both file uploads and external link attachments.
+
 
 ### 4. Grading & Evaluation System
 
 - Teachers can review submitted answer texts and uploaded attachments.
 - Validate marks against maximum marks allowed (`dto.Marks <= assignment.MaxMarks`).
 - Provide personalized feedback and status updates (`Graded`).
-
----
-
-## Technology Stack
-
-| Layer                 | Technology                                                                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Frontend**          | [Next.js](https://nextjs.org/) (App Router, TypeScript, React 19)                                                                                |
-| **Styling**           | [Tailwind CSS](https://tailwindcss.com/) (Clean, accessible light theme)                                                                         |
-| **Icons & UI**        | [Lucide React](https://lucide.dev/), Custom Modals, Toast Context                                                                                |
-| **Backend API**       | [ASP.NET Core](https://dotnet.microsoft.com/) (.NET 10 / .NET 8) Web API                                                                         |
-| **ORM / Data**        | [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/) with [Npgsql.EntityFrameworkCore.PostgreSQL](https://www.npgsql.org/efcore/) |
-| **Database**          | [PostgreSQL](https://www.postgresql.org/) (Relational DB)                                                                                        |
-| **Authentication**    | JWT Bearer Tokens (`Microsoft.AspNetCore.Authentication.JwtBearer`)                                                                              |
-| **Security**          | BCrypt Password Hashing (`BCrypt.Net-Next`)                                                                                                      |
-| **API Documentation** | Swagger / OpenAPI UI                                                                                                                             |
-| **Unit Testing**      | [xUnit](https://xunit.net/) & [Moq](https://github.com/moq/moq4)                                                                                 |
 
 ---
 
@@ -88,17 +71,11 @@ From the project root directory, run:
 docker compose up --build -d
 ```
 
-This will automatically:
-
-1. Start **PostgreSQL 17** and wait for it to be healthy.
-2. Build & run **ASP.NET Core Web API** (runs migrations & seeds database automatically).
-3. Build & run **Next.js Frontend** in standalone production mode.
 
 ### 3. Access the Application
 
 -  **Frontend (Web Application)**: [http://localhost:3000](http://localhost:3000)
 -  **Backend API (Swagger Docs)**: [http://localhost:5037/swagger](http://localhost:5037/swagger)
-- **PostgreSQL Port (Host)**: `localhost:5433` (container uses internal 5432)
 
 ### 4. Useful Docker Commands
 
@@ -106,13 +83,13 @@ This will automatically:
 # View real-time container logs
 docker compose logs -f
 
-# View logs for a specific service (e.g. backend)
+# View logs for a specific service
 docker compose logs -f backend
 
 # Stop all running containers
 docker compose down
 
-# Stop containers and remove persisted database volumes (clean reset)
+# Stop containers and remove persisted database volumes 
 docker compose down -v
 ```
 
@@ -278,12 +255,5 @@ Passed!  - Failed: 0, Passed: 7, Skipped: 0, Total: 7
 
 ---
 
-## Known Limitations
-
-- Single file attachment per submission (additional materials can be referenced via URL links).
-- In a production cloud deployment, static files should be served via AWS S3 / Azure Blob Storage rather than local disk storage.
-- Real-time push notifications (e.g. SignalR/WebSockets) for new assignment alerts can be added in future iterations.
-
----
 
 
